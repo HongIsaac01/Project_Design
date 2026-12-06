@@ -1,0 +1,38 @@
+/**
+ * @file    examples/gallery.css
+ * @brief   Gallery page only (not part of the kit): page layout, swatches, demo spacing, the brightness / saturation / device / type control bar.
+ * @version 1.0
+ * @author  hongisaac
+ * @see     DESIGN.md
+ */
+  .frame { max-width: 480px; margin: 0 auto; }
+  .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
+  .sw { height: 54px; border: 1px solid var(--line); display: flex; align-items: flex-end; padding: 4px; font: 10px ui-monospace, monospace; color: var(--bg); }
+  .fontcheck p { margin: 6px 0; }
+  .cat { margin: 14px 0 6px; }
+  .row-demo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn-stack-demo { display: grid; gap: 10px; }
+  .stage { outline: 1px dashed var(--line); }
+  /* Brightness / saturation controls (preview only). 100 = original v1 neon colors. */
+  .satbar { position: sticky; top: 0; z-index: 10; background: linear-gradient(var(--surface), var(--surface)) 2.5px 2.5px / calc(100% - 5px) calc(100% - 5px) no-repeat; /* backing stays inside the frame */ padding: 10px 20px 14px; }
+  .satbar, .satbar *, .satbar::before, .satbar::after { filter: none !important; text-shadow: none !important; box-shadow: none !important; } /* control bar: no neon glow */
+  .ctl-sum { font-size: 13px; color: var(--text-mute); cursor: pointer; padding: 2px 0; }
+  .satbar label { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-mute); }
+  .satbar input { flex: 1; accent-color: #888; }
+  .satbar .steps { display: flex; gap: 6px; margin: 8px 0 0; list-style: none; }
+  .satbar .steps button { flex: 1; height: 32px; border: 1px solid var(--line); color: var(--text-mute); font-size: 13px; }
+  .satbar .steps button[aria-pressed="true"] { border-color: var(--text); color: var(--text); }
+
+/* Layout (responsive). .stage is a size container, so the same rules work in a real window and in the
+   preview's device frames; outside any container, cqw falls back to the viewport. */
+.stage { container-type: inline-size; }
+#app { max-width: 480px; margin: 0 auto; padding-bottom: 32px; }
+@container (min-width: 768px) {
+  #app { max-width: 1600px; }
+  #app main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; align-items: start; }
+}
+@container (min-width: 1280px) { #app main { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; } }
+
+/** @brief Tooltip placement demo: room around each target so all four directions fit. */
+.tip-demo { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; padding: 110px 4px; }
+.tip-demo .tip-wrap { margin: 0 auto; }

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberPunk: Developer · 페이지 로딩</title>
+<!--
+  @file    examples/boot.html
+  @brief   Page loading example, shown in the gallery's iframe. The parent drives it: setProgress(), complete(), restart().
+  @author  hongisaac
+-->
+<link rel="stylesheet" href="../kit/css/cyberpunk.css">
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { background: #000; display: grid; place-items: center; overflow: hidden; }
+  .next { color: var(--text); font-family: var(--pixel); font-size: 20px; animation: vd-boot-fade 300ms ease-out both; }   /* stand-in for the next screen */
+  @keyframes vd-boot-fade { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .next { animation: none; } }
+</style>
+</head>
+<body>
+<script src="../kit/js/components/page-loading.js"></script>
+<script>restart()</script>
+</body>
+</html>
