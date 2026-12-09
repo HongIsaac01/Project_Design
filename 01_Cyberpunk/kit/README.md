@@ -1,4 +1,4 @@
-# CyberPunk: Developer — UI kit v2
+# CyberPunk: Developer — UI kit v1.1.0
 
 Author: hongisaac
 
@@ -131,5 +131,5 @@ If you use the kit in an app, show the credits somewhere visible, such as an abo
 
 ## Changelog
 
-- **v2**: whole-site preset `css/page-shell.css` + `examples/page.html` (HUD column with wire orb, floppy download, NAV, one-screen panels, terminal bar), page patterns and vertical-centering rules in DESIGN.md, glass / cursor / gallery components, wire orb and loading-signal fixes.
-- **v1**: first release: tokens, components, gallery.
+- **v1.1.0**: whole-site preset `css/page-shell.css` + `examples/page.html` (HUD column with wire orb, floppy download, NAV, one-screen panels, terminal bar), page patterns and vertical-centering rules in DESIGN.md, glass / cursor / gallery components, wire orb and loading-signal fixes.
+- **v1.0.0**: first release: tokens, components, gallery.
