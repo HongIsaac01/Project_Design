@@ -6,4 +6,4 @@
  * @see     DESIGN.md
  */
 /** @brief Switch: tap toggles on/off; the knob slides (CSS transition) and aria-checked follows. */
-document.querySelectorAll('.switch').forEach(sw => sw.onclick = () => { const on = sw.classList.toggle('on'); sw.setAttribute('aria-checked', String(on)) })
+document.querySelectorAll('.switch:not([data-sv-snap])').forEach(sw => sw.onclick = () => { const on = sw.classList.toggle('on'); sw.setAttribute('aria-checked', String(on)) })

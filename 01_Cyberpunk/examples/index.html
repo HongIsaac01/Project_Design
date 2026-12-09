@@ -35,12 +35,12 @@
 <div id="theme">
 <div class="stage" id="stage">
 <div id="app">
-  <header class="top">
+  <header class="top" data-snap>
     <h1 class="t2">CYBERPUNK: DEV</h1>
-    <div class="top-side"><span class="tag double">연결됨</span><button class="text-btn">설명서</button></div>
+    <div class="top-side"><label class="muted small" style="display:flex;align-items:center;gap:8px">SNAP <button class="switch" type="button" role="switch" aria-checked="true" aria-label="블록 스냅" data-sv-snap></button></label><span class="tag double">연결됨</span><button class="text-btn">설명서</button></div>
   </header>
   <main>
-    <div class="blk">
+    <div class="blk" data-snap>
     <h2 class="section-title">기초 · 색</h2>
     <div class="swatches">
       <div class="sw" style="background:var(--cyan)">cyan</div>
@@ -55,7 +55,7 @@
       <div class="sw" style="background:var(--text-mute)">mute</div>
     </div>
     </div>
-    <div class="blk">
+    <div class="blk" data-snap>
     <h2 class="section-title">글꼴</h2>
     <section class="card fontcheck">
       <p class="t2">CYBERPUNK 0123</p>
@@ -64,7 +64,7 @@
       <p class="muted small">작은 글씨: 제목·본문 한글이 모두 픽셀 모양이면 정상이에요.</p>
     </section>
     </div>
-    <div class="blk">
+    <div class="blk" data-snap>
     <h2 class="section-title">강조</h2>
     <section class="card">
       <p class="muted small">약 · 색 바꾸기 (.em-color)</p><p>빌드가 <span class="em-color">통과</span>했어요.</p>
@@ -79,7 +79,7 @@
       <p class="t5"><span class="em-color">색</span> · <span class="em-glow">발광</span> · <span class="em-invert">반전</span></p>
     </section>
     </div>
-    <div class="blk">
+    <div class="blk" data-snap>
     <h2 class="section-title">버튼</h2>
     <p class="muted small cat">일반</p>
     <div class="btn-stack-demo">
@@ -102,7 +102,7 @@
     <p class="muted small cat">텍스트 버튼 · .text-btn</p>
     <p class="row-demo"><button class="text-btn">설명서</button> <button class="text-btn">뒤로</button></p>
     </div>
-    <div class="blk">
+    <div class="blk" data-snap>
     <h2 class="section-title">태그 · 칩</h2>
     <p class="muted small cat">일반 · .tag</p>
     <p class="row-demo"><span class="tag">연결됨</span> <span class="tag cyan">작업중</span> <span class="tag yellow">ALERT</span> <span class="tag magenta">LIVE</span></p>
@@ -113,7 +113,7 @@
     <p class="muted small cat">칩 (필터) · .chip (여러 개 동시 선택)</p>
     <div class="chips" role="group" aria-label="필터"><button class="chip" aria-pressed="true">작업중</button><button class="chip" aria-pressed="false">대기</button><button class="chip" aria-pressed="true" style="--edge:var(--red)">오류</button><button class="chip" aria-pressed="false" style="--edge:var(--green)">완료</button></div>
     </div>
-    <div class="blk">
+    <div class="blk" data-snap>
     <h2 class="section-title">상자 · 틀 · 패널</h2>
     <p class="muted small cat">상자 (직사각형) · .box</p>
     <div class="box">일반 상자. 모서리를 자르지 않은 직사각형이에요.</div>
@@ -157,7 +157,7 @@
       <div class="sheet frame-single corners-tl-tr" style="position:absolute;--edge:var(--magenta)"><h3 class="t5">설명서</h3><p class="body">효과 조합 가능.</p></div>
     </div>
     </div>
-    <div class="blk">
+    <div class="blk" data-snap>
     <h2 class="section-title">입력</h2>
     <label class="field"><span>서버 주소</span><input value="https://relay.example.dev"></label>
     <section class="card composer"><textarea rows="3" placeholder="PC의 Claude Code에 보낼 지시"></textarea></section>
@@ -193,7 +193,7 @@
     <button class="files-btn" id="fb" aria-expanded="false">업로드 파일 <span>3</span></button>
     <div class="files-term" id="ft" hidden><p class="term-head">$ ls ./uploads</p><ul class="list"><li><span class="name">build-log.txt</span><button class="del" aria-label="build-log.txt 삭제"><svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges"><path d="M0 0h2v1h1v1h2V1h1V0h2v2H7v1H6v2h1v1h1v2H6V7H5V6H3v1H2v1H0V6h1V5h1V3H1V2H0z"/></svg></button></li><li><span class="name">screenshot-0412.png</span><button class="del" aria-label="screenshot-0412.png 삭제"><svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges"><path d="M0 0h2v1h1v1h2V1h1V0h2v2H7v1H6v2h1v1h1v2H6V7H5V6H3v1H2v1H0V6h1V5h1V3H1V2H0z"/></svg></button></li><li><span class="name">relay-config.json</span><button class="del" aria-label="relay-config.json 삭제"><svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges"><path d="M0 0h2v1h1v1h2V1h1V0h2v2H7v1H6v2h1v1h1v2H6V7H5V6H3v1H2v1H0V6h1V5h1V3H1V2H0z"/></svg></button></li></ul></div>
     </div>
-    <div class="blk">
+    <div class="blk" data-snap>
     <h2 class="section-title">이동 · 메뉴</h2>
     <p class="muted small cat">상단 바 · .hdr</p>
     <header class="hdr"><span class="hdr-title">NIGHTDECK</span><span class="hdr-side"><span class="tag double">연결됨</span><button class="text-btn">설명서</button></span></header>
@@ -243,7 +243,7 @@
       <div class="drawer-dim" hidden></div>
     </div>
     </div>
-    <div class="blk">
+    <div class="blk" data-snap>
     <h2 class="section-title">목록 · 로그 · 말풍선 · 코드</h2>
     <ul class="rows">
       <li><button class="row"><span class="row-main"><span class="row-title">claude-work</span><span class="row-sub">빌드하고 테스트 돌려줘</span></span><span class="row-side"><span class="tag cyan">작업중</span></span></button></li>
@@ -279,7 +279,7 @@
       </div>
     </div>
     </div>
-    <div class="blk">
+    <div class="blk" data-snap>
     <h2 class="section-title">알림 · 상태</h2>
     <p class="muted small cat">툴팁 · 마우스 올리면 열림, 누르면 고정</p>
     <p>서버 상태: <span class="tip-wrap" data-pos="tr"><span class="tip-target" tabindex="0" data-tip-title="RELAY" data-tip="중계 서버 연결됨. 지연 42ms. 마지막 신호 3초 전.">relay-seoul</span><span class="tip-lead" hidden></span><span class="tip frame-double" role="tooltip" hidden><span class="tip-content"><span class="scan"></span><span class="tip-head"><span></span><span>● LIVE</span></span><span class="tip-body"></span></span></span></span></p>
@@ -320,11 +320,33 @@
       <li><button class="row"><span class="icon">🎙</span><span class="row-main"><span class="row-title">이모지</span></span></button></li>
     </ul>
     </div>
-    <div class="blk">
+    <div class="blk" data-snap>
+    <h2 class="section-title">갤러리 · 안쪽 스크롤</h2>
+    <p class="muted small cat">한 장씩 · ◀ ▶ / ← → / 밀기 · 전체 보기 = 같은 칸 격자 · 사진 클릭(Enter) = 확대. 크기와 비율이 달라도 같은 상자에 맞춰요.</p>
+    <div class="gal"><div class="gal-strip"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Crect width='1600' height='900' fill='%2307090f'/%3E%3Crect x='2' y='2' width='1596' height='896' fill='none' stroke='%231fd8e6' stroke-width='2'/%3E%3Ctext x='50%25' y='50%25' fill='%231fd8e6' font-family='monospace' font-size='150' text-anchor='middle' dominant-baseline='middle'%3E16:9%3C/text%3E%3C/svg%3E" alt="예시 사진 1 (16:9)"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 900'%3E%3Crect width='600' height='900' fill='%2307090f'/%3E%3Crect x='2' y='2' width='596' height='896' fill='none' stroke='%23e627c1' stroke-width='2'/%3E%3Ctext x='50%25' y='50%25' fill='%23e627c1' font-family='monospace' font-size='100' text-anchor='middle' dominant-baseline='middle'%3E2:3%3C/text%3E%3C/svg%3E" alt="예시 사진 2 (2:3)"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Crect width='800' height='800' fill='%2307090f'/%3E%3Crect x='2' y='2' width='796' height='796' fill='none' stroke='%2333e68c' stroke-width='2'/%3E%3Ctext x='50%25' y='50%25' fill='%2333e68c' font-family='monospace' font-size='133' text-anchor='middle' dominant-baseline='middle'%3E1:1%3C/text%3E%3C/svg%3E" alt="예시 사진 3 (1:1)"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'%3E%3Crect width='320' height='180' fill='%2307090f'/%3E%3Crect x='2' y='2' width='316' height='176' fill='none' stroke='%23dde636' stroke-width='2'/%3E%3Ctext x='50%25' y='50%25' fill='%23dde636' font-family='monospace' font-size='30' text-anchor='middle' dominant-baseline='middle'%3Esmall%3C/text%3E%3C/svg%3E" alt="예시 사진 4 (small)"></div></div>
+    <p class="muted small cat">안쪽 스크롤 상자: <code>scrollbar(box, host)</code>. 테두리(host)는 그대로, 안쪽만 스크롤돼요.</p>
+    <div class="card" id="inner-host" style="height:220px;padding:0;display:flex"><div id="inner-box" style="flex:1;min-height:0;overflow:auto;padding:16px 28px 16px 16px">
+      <p class="muted">01 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">02 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">03 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">04 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">05 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">06 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">07 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">08 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">09 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">10 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">11 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">12 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">13 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">14 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">15 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">16 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">17 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">18 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">19 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p><p class="muted">20 · 안쪽 스크롤 줄. 잔상 스크롤바가 이 상자 안에서 움직여요.</p>
+    </div></div>
+    </div>
+    <div class="blk" data-snap>
     <h2 class="section-title">페이지 로딩 (화면 이동)</h2>
     <p class="muted small cat">진행률 <input type="range" id="bootp" min="0" max="100" value="0" style="vertical-align:middle"> <span id="bootv">0</span>% <button class="text-btn" id="bootdone">작업 완료</button> <button class="text-btn" id="bootre">restart</button></p>
     <iframe id="boot" src="boot.html" title="페이지 로딩 예시" style="width:100%;height:340px;border:1px solid var(--line);background:#000"></iframe>
     </div>
+  <div class="blk" id="rail" data-snap>
+    <h2 class="section-title">기간 레일 (두 번째 타임라인)</h2>
+    <p class="muted small cat">본 타임라인 옆에 기간을 따로 세울 때(경력 옆 학력). 레일은 어둡고, 기간 구간만 한 가지 색으로 켜져요. 연도는 짧게 ’24. 본 줄기와 어울리는 걸 고르세요. DESIGN.md › Page patterns › Duration rail.</p>
+    <div class="rail-demos"><figure class="rail-demo"><div class="rd-rail rd-1"><i class="rd-lit" data-a="’20" data-b="’24"></i></div><figcaption class="muted small">1 · 라인 — 1px 선, 3px 코어 + 끝 캡</figcaption></figure><figure class="rail-demo"><div class="rd-rail rd-2"><i class="rd-lit" data-a="’20" data-b="’24"></i></div><figcaption class="muted small">2 · LED 미터 — 4px 칸 쌓기</figcaption></figure><figure class="rail-demo"><div class="rd-rail rd-3"><i class="rd-lit" data-a="’20" data-b="’24"></i></div><figcaption class="muted small">3 · 게이지 — 빈 트랙 안에 채움</figcaption></figure></div>
+  </div>
+  <div class="blk" id="glass" data-snap>
+    <h2 class="section-title">홀로그램 유리 (HUD)</h2>
+    <p class="muted small cat">모든 HUD 상자에 .glass 하나. 비치는 유리 + 흐림 + 왼쪽 위 광택 + 옅은 스캔라인 + 위쪽 빛 테두리 + 아래 라일락 빛. 틀 클래스와 같이 써요. 본문 패널은 불투명 그대로. DESIGN.md › Page patterns › Holographic glass.</p>
+    <div class="glass-stage">
+      <nav class="glass frame-double glass-demo" style="--edge:var(--cyan)"><span class="muted small">NAV // HUD</span><a href="#glass">▸ TOP</a><a href="#glass">ABOUT</a><a href="#glass">SKILLS</a></nav>
+      <div class="glass glass-demo glass-term">user@kit:~$ <span class="muted">go about</span></div>
+    </div>
+  </div>
   </main>
   <footer class="muted small" style="margin-top:32px;padding-top:12px;border-top:1px solid var(--line)">
     <p>글꼴: <a class="link" href="https://poppyworks.itch.io/silver">Silver</a> by Poppy Works (CC BY 4.0, 한글 위치 수정본) ·
@@ -351,6 +373,8 @@
 <script src="../kit/js/components/table.js"></script>
 <script src="../kit/js/components/code.js"></script>
 <script src="../kit/js/components/scrollbar.js"></script>
+<script src="../kit/js/components/cursor.js"></script>
+<script src="../kit/js/components/gallery.js"></script>
 <script src="gallery.js"></script>
 </body>
 </html>

@@ -6,10 +6,10 @@
  * @author  hongisaac
  * @see     DESIGN.md
  */
-// v1 (brightest) colors; the sliders scale them: brightness = RGB × v%, saturation = mix toward grey.
-const BASE = { '--cyan': '#22f0ff', '--green': '#39ff9c', '--yellow': '#f6ff3c', '--magenta': '#ff2bd6', '--red': '#ff3b5c' }
+// kit tokens (base/tokens.css, same as the portfolio); the sliders scale them: brightness = RGB × v%, saturation = mix toward grey.
+const BASE = { '--cyan': '#5ee6c0', '--green': '#c4ff4a', '--yellow': '#ffe02e', '--magenta': '#e9a2f2', '--red': '#e63553', '--violet': '#a99af0' }
 const theme = document.getElementById('theme')
-const ctl = { bri: Number(localStorage.getItem('vd-bri') ?? 90), sat: Number(localStorage.getItem('vd-sat') ?? 100) }
+const ctl = { bri: Number(localStorage.getItem('vd-bri') ?? 100), sat: Number(localStorage.getItem('vd-sat') ?? 100) }
 const hex = n => Math.round(Math.max(0, Math.min(255, n))).toString(16).padStart(2, '0')
 function paint() {
   const b = ctl.bri / 100, s = ctl.sat / 100
@@ -90,3 +90,10 @@ function typeset() {
 box.oninput = e => { const t = e.target; if (!t.dataset.r) return; (typo[t.dataset.r] ??= [])[t.dataset.i] = Number(t.value); typeset() }
 box.onclick = e => { if (e.target.id !== 'typoreset') return; for (const k in typo) delete typo[k]; box.querySelectorAll('input').forEach(i => { const r = ROLES.find(x => x[0] === i.dataset.r); i.value = r[2 + Number(i.dataset.i)] }); typeset() }
 typeset()
+
+// inner scroll box demo: kit afterimage bar inside a still .card outline
+window.scrollbar(document.getElementById('inner-box'), document.getElementById('inner-host'))
+
+// section snap: the sticky control bar covers the snapport top, so blocks snap just below it (the header snap point then lands on scrollTop 0)
+const bar = document.querySelector('.satbar')
+new ResizeObserver(() => document.documentElement.style.scrollPaddingTop = bar.offsetHeight + 'px').observe(bar)

@@ -5,79 +5,79 @@ author: hongisaac
 description: Neon HUD for developers in a night city — near-black surfaces, dimmed neon edges that glow, cut corners, and pixel type, tuned for long use.
 colors:
   # Roles
-  primary: '#1fd8e6'
-  primary-pressed: '#40dee9'
-  canvas: '#07090f'
-  surface: '#0f1420'
-  surface-raised: '#161d2e'
-  border: '#243049'
-  foreground: '#cdd6e6'
-  muted: '#8a9bb8'
-  on-primary: '#07090f'
-  on-danger: '#07090f'
-  success: '#33e68c'
-  attention: '#dde636'
-  accent: '#e627c1'
+  primary: '#5ee6c0'
+  primary-pressed: '#7cefd0'
+  canvas: '#051412'
+  surface: '#0a201d'
+  surface-raised: '#112d29'
+  border: '#1f4741'
+  foreground: '#e6f2ee'
+  muted: '#8db2aa'
+  on-primary: '#051412'
+  on-danger: '#051412'
+  success: '#c4ff4a'
+  attention: '#ffe02e'
+  accent: '#e9a2f2'
   danger: '#e63553'
-  focus: '#1fd8e6'
+  focus: '#5ee6c0'
   # Tuning: change these two numbers, then regenerate every neon value below (and the CSS) with the formula.
   #   brightness: 90%   saturation: 100%
   #   source neon (100%): cyan #22f0ff, green #39ff9c, yellow #f6ff3c, magenta #ff2bd6, red #ff3b5c
   #   500 = (grey + (source - grey) × saturation) × brightness, grey = 0.299R + 0.587G + 0.114B
-  #   400/300/200/100/50 = mix 500 toward canvas #07090f by 20/42/61/78/88%
+  #   400/300/200/100/50 = mix 500 toward canvas #051412 by 20/42/61/78/88%
   #   600/700/800/900   = mix 500 toward white by 15/30/48/66%
   #   Neutrals, foreground and muted are not tuned.
   # Scales: 500 is the base; 50–400 sink toward canvas, 600–900 lift toward white
-  neutral50: '#07090f'
-  neutral100: '#0f1420'
-  neutral200: '#161d2e'
-  neutral300: '#243049'
-  neutral400: '#34425f'
-  neutral500: '#55678a'
-  neutral600: '#8a9bb8'
-  neutral700: '#adbacf'
-  neutral800: '#cdd6e6'
-  neutral900: '#eef3fa'
-  cyan50: '#0a2229'
-  cyan100: '#0c373e'
-  cyan200: '#105a63'
-  cyan300: '#15818b'
-  cyan400: '#1aafbb'
-  cyan500: '#1fd8e6'
-  cyan600: '#40dee9'
-  cyan700: '#62e4ed'
-  cyan800: '#8aebf2'
-  cyan900: '#b3f2f6'
+  neutral50: '#051412'
+  neutral100: '#0a201d'
+  neutral200: '#112d29'
+  neutral300: '#1f4741'
+  neutral400: '#2c4f4a'
+  neutral500: '#4f6f69'
+  neutral600: '#8db2aa'
+  neutral700: '#b7cfc9'
+  neutral800: '#e6f2ee'
+  neutral900: '#f2faf7'
+  cyan50: '#08201c'
+  cyan100: '#0b332c'
+  cyan200: '#0f5546'
+  cyan300: '#1f8a72'
+  cyan400: '#2fbf98'
+  cyan500: '#5ee6c0'
+  cyan600: '#7cefd0'
+  cyan700: '#b8ffe8'
+  cyan800: '#d0fff0'
+  cyan900: '#e8fff8'
   green50: '#0c231e'
   green100: '#113a2b'
-  green200: '#185f40'
-  green300: '#218958'
-  green400: '#2ab973'
-  green500: '#33e68c'
-  green600: '#52e99e'
-  green700: '#70edaf'
-  green800: '#95f2c3'
-  green900: '#baf6d8'
+  green200: '#3d5a1a'
+  green300: '#6a9a2a'
+  green400: '#9bd23a'
+  green500: '#c4ff4a'
+  green600: '#d4ff73'
+  green700: '#e0ffa0'
+  green800: '#ebffbf'
+  green900: '#f5ffe0'
   yellow50: '#212314'
   yellow100: '#363a18'
   yellow200: '#5b5f1e'
   yellow300: '#838926'
   yellow400: '#b3b92e'
-  yellow500: '#dde636'
-  yellow600: '#e2e954'
-  yellow700: '#e7ed72'
-  yellow800: '#eef296'
-  yellow900: '#f4f6bb'
+  yellow500: '#ffe02e'
+  yellow600: '#ffe95c'
+  yellow700: '#fff08c'
+  yellow800: '#fff6b8'
+  yellow900: '#fffbe0'
   magenta50: '#220d24'
   magenta100: '#381036'
   magenta200: '#5e1554'
-  magenta300: '#881a76'
-  magenta400: '#b9219d'
-  magenta500: '#e627c1'
-  magenta600: '#e947ca'
-  magenta700: '#ed68d3'
-  magenta800: '#f28fdf'
-  magenta900: '#f6b5ea'
+  magenta300: '#8a4f93'
+  magenta400: '#c17ccb'
+  magenta500: '#e9a2f2'
+  magenta600: '#efb8f5'
+  magenta700: '#f4cdf8'
+  magenta800: '#f9e1fb'
+  magenta900: '#fcf0fd'
   red50: '#220e17'
   red100: '#38131e'
   red200: '#5e1a29'
@@ -168,8 +168,8 @@ components:
   button-primary:
     type: button
     backgroundColor: transparent
-    textColor: '#1fd8e6'
-    border: 2px #1fd8e6 ring that follows the cut
+    textColor: '#5ee6c0'
+    border: 2px #5ee6c0 ring that follows the cut
     rounded: cut 14px (12px in a button pair); stripes in the cut corners
     height: 52px
     padding: 0 20px
@@ -177,14 +177,14 @@ components:
     glow: breathes 22% → 38% every 3.5s; hover 40%
     pressed: glow 55%, 12% edge tint fill, scale(0.98)
     variants: worn (.scratch, scratched outline)
-    focus: 2px #1fd8e6 outline, 2px offset, cyan glow
+    focus: 2px #5ee6c0 outline, 2px offset, cyan glow
     states: default, pressed, focus, disabled (35% opacity)
     use: The one main action on a screen (connect, send, allow)
   button-weak:
     type: button
     backgroundColor: transparent
-    textColor: '#1fd8e6'
-    border: 2px #1fd8e6 ring that follows the cut
+    textColor: '#5ee6c0'
+    border: 2px #5ee6c0 ring that follows the cut
     rounded: cut 14px
     height: 52px
     padding: 0 20px
@@ -197,8 +197,8 @@ components:
   button-quiet:
     type: button
     backgroundColor: transparent
-    textColor: '#8a9bb8'
-    border: 2px #243049 ring that follows the cut
+    textColor: '#8db2aa'
+    border: 2px #1f4741 ring that follows the cut
     rounded: cut 14px
     height: 52px
     typography: label
@@ -225,16 +225,16 @@ components:
     use: Status tags and header labels; never an action
   card:
     type: card
-    backgroundColor: '#0f1420'
-    border: 1px #243049
+    backgroundColor: '#0a201d'
+    border: 1px #1f4741
     rounded: cut 14px
     padding: 18px 16px 16px
     states: default, error, success, loading
     use: Every grouped block of content
   card-confirm:
     type: card
-    backgroundColor: '#0f1420'
-    border: 1px #dde636
+    backgroundColor: '#0a201d'
+    border: 1px #ffe02e
     rounded: cut 14px
     states: default
     use: Confirmation card (yellow edge, double-bracket frame, a pair of buttons)
@@ -252,25 +252,25 @@ components:
   list-row:
     type: row
     backgroundColor: transparent
-    border: bottom 1px #243049
+    border: bottom 1px #1f4741
     padding: 14px 4px
     typography: title in body 16px/600, sub in body-small muted
-    pressed: background #161d2e
+    pressed: background #112d29
     states: default, pressed, focus
     use: Lists of items (records, entries, history)
   input:
     type: input
-    backgroundColor: '#161d2e'
-    textColor: '#cdd6e6'
-    border: 1px #243049
+    backgroundColor: '#112d29'
+    textColor: '#e6f2ee'
+    border: 1px #1f4741
     rounded: 0px
     height: 44px
-    focus: border #1fd8e6 + cyan glow
+    focus: border #5ee6c0 + cyan glow
     states: default, focus, disabled
     use: Text fields and multi-line text areas
   switch:
     type: toggle
-    backgroundColor: '#243049 (off) / #33e68c (on, glowing)'
+    backgroundColor: '#1f4741 (off) / #c4ff4a (on, glowing)'
     rounded: 0px
     size: 50px x 28px, square knob 20px
     states: off, on, focus
@@ -278,22 +278,22 @@ components:
     use: On/off settings
   sheet:
     type: sheet
-    backgroundColor: '#0f1420'
-    border: top 1px #e627c1
+    backgroundColor: '#0a201d'
+    border: top 1px #e9a2f2
     padding: 22px 20px 32px
     states: open
     use: Guide and setup sheets from the bottom
   log:
     type: list
-    backgroundColor: '#0f1420'
-    border: 1px #243049
+    backgroundColor: '#0a201d'
+    border: 1px #1f4741
     rounded: cut 14px
     typography: monospace 13px / 19px, muted, '> ' prefix in cyan
     use: Activity and console lines
   notice:
     type: text
-    textColor: '#dde636'
-    border: left 2px #dde636
+    textColor: '#ffe02e'
+    border: left 2px #ffe02e
     typography: body-small
     use: Warnings and problems that need attention
   # Newer components: full specs live in the "Additional components" table.
@@ -308,7 +308,8 @@ components:
   menu: { type: overlay, class: ul.menu.frame-single, rows: 33px, exit: 'more = shatter, right click = fold 180ms' }
   drawer: { type: overlay, class: nav.drawer[data-side], trigger: .burger, exit: lightning → judder → shatter }
   upload: { type: input, class: .upload, progress: .ld-line, file list exit: terminal fold 240ms + height collapse 300ms }
-  scrollbar: { type: navigation, class: .sv-track > .sv-thumb, thumb: 'cut-corner slab, pink neon interrobang', afterimages: 'speed-paced, yellow → cyan → lime, fade oldest first on stop' }
+  scrollbar: { type: navigation, class: .sv-track > .sv-thumb, thumb: 'cut-corner slab, pink neon interrobang', afterimages: 'speed-paced, yellow → cyan → lime, fade oldest first on stop', snap: 'html.sv-snap, mandatory snap to [data-snap] blocks, on by default, toggled by [data-sv-snap] switch, saved' }
+  gallery: { type: media, class: .gal > .gal-strip, view: 'one photo, snap strip, equal box (contain)', bar: '전체 보기 left, ◀ n/N ▶ right', keys: '← →, Enter = zoom', zoom: dialog.gal-zoom }
   table: { type: data, class: .tbl-frame > .card.tbl-box, frame: 'double (default) / single / none', rows: 44px (33px dense), widths: locked after first render, move: hold 700ms (purple border lightning) then drag, switches: 'data-search, data-move, data-pager, data-size (all on by default)', states: 'hover, selected, sorted, empty, loading' }
 fonts:
   roles:
@@ -341,7 +342,7 @@ fonts:
 A night city seen through a visor. The interface should feel like a HUD: dark, dense, precise, and lit by neon edges rather than filled with color.
 
 **Key characteristics**
-- Near-black canvas (`#07090f`) with a faint scanline texture and a teal glow at the top.
+- Near-black canvas (`#051412`) with a faint scanline texture and a teal glow at the top.
 - Neon at 90% brightness, 100% saturation (tunable: see the Tuning note in colors); one neon per element.
 - Square corners everywhere, with the top-right and bottom-left corners cut off by 14px.
 - Pixel type: Silver for titles and subtitles, Terrarum Sans Bitmap for body text.
@@ -380,21 +381,23 @@ The system does not follow the phone's large-text setting. Pixel fonts are sharp
 
 ## Colors
 
+Palette (v2): green-teal night city — neon mint primary `#5ee6c0`, lime `#c4ff4a`, jacket yellow `#ffe02e`, pink-lilac accent `#e9a2f2`, lavender `#a99af0`, on a deep teal canvas `#051412`. Derived 400–50 steps are mixes toward the canvas; recompute them if a base changes.
+
 ### Roles
 
 | Role | Value | Use |
 |---|---|---|
-| primary | `#1fd8e6` | Main buttons, links, focus, "connected" |
-| canvas | `#07090f` | Page background |
-| surface | `#0f1420` | Cards, sheets |
-| surface-raised | `#161d2e` | Inputs, pressed rows |
-| border | `#243049` | Borders, dividers |
-| foreground | `#cdd6e6` | Body text |
-| muted | `#8a9bb8` | Secondary text |
-| on-primary / on-danger | `#07090f` | Text on filled buttons |
-| success | `#33e68c` | Working, online |
-| attention | `#dde636` | Confirmations, "needs you" |
-| accent | `#e627c1` | Titles, section markers, sheet edges |
+| primary | `#5ee6c0` | Main buttons, links, focus, "connected" |
+| canvas | `#051412` | Page background |
+| surface | `#0a201d` | Cards, sheets |
+| surface-raised | `#112d29` | Inputs, pressed rows |
+| border | `#1f4741` | Borders, dividers |
+| foreground | `#e6f2ee` | Body text |
+| muted | `#8db2aa` | Secondary text |
+| on-primary / on-danger | `#051412` | Text on filled buttons |
+| success | `#c4ff4a` | Working, online |
+| attention | `#ffe02e` | Confirmations, "needs you" |
+| accent | `#e9a2f2` | Titles, section markers, sheet edges |
 | danger | `#e63553` | Deny, cancel, errors |
 
 ### Scales
@@ -403,11 +406,11 @@ The system does not follow the phone's large-text setting. Pixel fonts are sharp
 
 | Scale | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| neutral | `#07090f` | `#0f1420` | `#161d2e` | `#243049` | `#34425f` | `#55678a` | `#8a9bb8` | `#adbacf` | `#cdd6e6` | `#eef3fa` |
-| cyan | `#0a2229` | `#0c373e` | `#105a63` | `#15818b` | `#1aafbb` | `#1fd8e6` | `#40dee9` | `#62e4ed` | `#8aebf2` | `#b3f2f6` |
-| green | `#0c231e` | `#113a2b` | `#185f40` | `#218958` | `#2ab973` | `#33e68c` | `#52e99e` | `#70edaf` | `#95f2c3` | `#baf6d8` |
-| yellow | `#212314` | `#363a18` | `#5b5f1e` | `#838926` | `#b3b92e` | `#dde636` | `#e2e954` | `#e7ed72` | `#eef296` | `#f4f6bb` |
-| magenta | `#220d24` | `#381036` | `#5e1554` | `#881a76` | `#b9219d` | `#e627c1` | `#e947ca` | `#ed68d3` | `#f28fdf` | `#f6b5ea` |
+| neutral | `#051412` | `#0a201d` | `#112d29` | `#1f4741` | `#2c4f4a` | `#4f6f69` | `#8db2aa` | `#b7cfc9` | `#e6f2ee` | `#f2faf7` |
+| cyan | `#08201c` | `#0b332c` | `#0f5546` | `#1f8a72` | `#2fbf98` | `#5ee6c0` | `#7cefd0` | `#b8ffe8` | `#d0fff0` | `#e8fff8` |
+| green | `#0c231e` | `#113a2b` | `#3d5a1a` | `#6a9a2a` | `#9bd23a` | `#c4ff4a` | `#d4ff73` | `#e0ffa0` | `#ebffbf` | `#f5ffe0` |
+| yellow | `#212314` | `#363a18` | `#5b5f1e` | `#838926` | `#b3b92e` | `#ffe02e` | `#ffe95c` | `#fff08c` | `#fff6b8` | `#fffbe0` |
+| magenta | `#220d24` | `#381036` | `#5e1554` | `#8a4f93` | `#c17ccb` | `#e9a2f2` | `#efb8f5` | `#f4cdf8` | `#f9e1fb` | `#fcf0fd` |
 | red | `#220e17` | `#38131e` | `#5e1a29` | `#882336` | `#b92c45` | `#e63553` | `#e9536d` | `#ed7286` | `#f296a5` | `#f6bac4` |
 
 ### Status mapping
@@ -483,7 +486,7 @@ No gradient text: it smears on pixel fonts.
 |---|---|---|---|
 | Header | `.hdr` | title (Silver, title size, magenta glow) left; tag + text buttons right; 56px min, 1px line below | — |
 | Tabs | `.tabs` | pixel labels; active = cyan text + 2px cyan underline with glow | hover, focus, selected (`aria-selected`) |
-| Step indicator | `.steps-ind` | numbered 26px squares joined by 1px lines | done (green), now (cyan glow), next (line color) |
+| Step indicator | `.steps-ind` (`.vertical` = stacked timeline: square + label + body per row, number wrapped in `<i>`) | numbered 26px squares joined by 1px lines; vertical keeps the same squares and line, never redraw a custom timeline | done (green), now (cyan glow), next (line color) |
 | Chat bubble | `.bubble`, `.bubble.mine` | cut-corner box (10px), max 80% width; mine right + cyan edge, theirs left + neutral edge; speaker label in Silver | — |
 | Link | `.link` | cyan + 1px underline (reference emphasis); external adds ↗ | hover glow, focus |
 | Code / address | `.code` | monospace green on surface-2, breaks anywhere, copy text button right | copy → the button reads `복사 완료` (green) or `복사 실패` for 1.5s, also announced through a status span |
@@ -498,13 +501,14 @@ No gradient text: it smears on pixel fonts.
 | List | `.list`, `.list.star` | default marker = zero-padded number (01, 02) in Silver; `.star` = pixel `*` mask centered on the row; rows 44px with 1px dividers; an item may end in a delete ✕ (44px hit area, turns red on hover) | hover, focus |
 | Segmented buttons | `.seg` | equal-width cells sharing the row; pressed = brighter outline; long labels wrap centered and step down to 11px (script `fitSeg`) | pressed (`aria-pressed`), focus |
 | Dropdown | `.dd` > `.dd-btn.frame-single` + `.dd-list` | trigger uses only the default bracket pair (bottom-left + top-right). Open (script `dropdown`): the top-right bracket rides down the right edge; once it passes the left bracket's top, the left bracket folds down; both run along the bottom into one underline — one continuous 220ms ease-in-out, no pause between ride and merge — that stays, 2px in from the sides with scratched ends; no other line. Then the list drops at exactly the underline's width, rows 33px (3/4 of the 44px trigger). While travelling, the strokes hiss like the fold panel (tip breaks reshuffle every frame), so the ends never turn solid. List rows fade in one after another. Close: the list just folds up (height to 0, 100ms, ease-in) and the underline plays back into the two brackets. No lightning | open, selected (`aria-selected`), focus |
-| Slider | `.slider` > `input[type=range]` | 4px plasma band drawn in pixels: white core, cyan halo, it writhes (two travelling waves) with brightness pulses running toward the thumb, neon glow; thumb = a cut-corner magenta pixel emitter (top-right / bottom-left cut, like the rest of the system) with a flickering white slit and two prongs pointing right ending in yellow hooked tips joined by a solid 2px green vertical bar; the track is an energy cell: dark housing 17px tall (plasma arcs are clamped inside it), solid pixel walls with rounded caps, ribs every 16px that light up where the energy has reached, the lit part tinted from inside, and short glints sliding along the lower wall; the band starts inside the housing and always stops at the thumb's left edge; at 100% the band fills the cell and the thumb sits just past its end; plasma: short jagged 1px pixel arcs spring out of the fill, swing around it in 3D (front bright, back dim) while sliding a little toward the thumb, then sink back in; re-jittered every frame so they crackle; always on, more / longer / taller arcs on hover or drag (script) | hover, dragging, focus, disabled |
+| Slider | `.slider` > `input[type=range]` | 4px plasma band drawn in pixels: white core, cyan halo, it writhes (two travelling waves) with brightness pulses running toward the thumb, neon glow; thumb = a cut-corner magenta pixel emitter (top-right / bottom-left cut, like the rest of the system) with a flickering white slit and two prongs pointing right ending in yellow hooked tips joined by a solid 2px green vertical bar; the track is an energy cell: dark housing 17px tall (plasma arcs are clamped inside it), solid pixel walls with rounded caps, ribs every 16px that light up where the energy has reached, the lit part tinted from inside, and short glints sliding along the lower wall; the band starts inside the housing and always stops at the thumb's left edge; at 100% the band fills the cell and the thumb sits just past its end; plasma: short jagged 1px pixel arcs spring out of the fill, swing around it in 3D (front bright, back dim) while sliding a little toward the thumb, then sink back in; re-jittered every frame so they crackle; always on, more / longer / taller arcs on hover or drag (script) ; sliders added after load: `window.slider(box)` (script) | hover, dragging, focus, disabled |
 | Chip (filter) | `.chip` in `.chips` | small tag you can toggle, several on at once; ✓ + label are centered as one group; when turned on the ✓ grows in and nudges the label right; off = muted outline, on = neon outline, 12% tint, glow | pressed (`aria-pressed`), focus |
 | Tooltip | `.tip-wrap[data-pos]` > `.tip-target` + `.tip-lead` + `.tip.frame-double` | holo call-window: yellow double-bracket frame (no extra outline), a header (title + `● LIVE`) and a lead: one bracket on the target word's corner facing the tooltip, arms 1/3 of the word's width / height, 2px outside the text. Placement `data-pos` = tr (default) · tl · br · bl. Floats over other content; final size locked before opening, so typing never resizes it. Opens on hover/focus, click pins it: both lead arms grow out of the corner point touching the tooltip (160ms); the window opens like the boot terminal (line stretches wide, then unfolds down, 420ms); brackets fade in; one scan bar sweeps the text area (180ms); then the body types at 18ms per char. Closing: the window breaks like the more menu (purple lightning round the frame, cracks, glass shards), then the lead's arms retract into the corner point (160ms). It only closes once fully open; hovering it while it breaks does nothing. The lead is a bracket: solid at the corner, scratched toward the ends. Reduced motion: no animation. |
 | Pagination | `nav.pager[data-total][data-page]` (script builds it) | groups of 10 (`data-group` changes it; tables use 5). Selected page = pixel number over an underline in the slider colors (white core, cyan halo); other pages = middle dots. Each group is closed by an end bar on both sides; past 10 pages a skip arrow (solid pixel triangle against its own bar, |◀ ▶|) steps to the previous / next group (lands on its first page): the selected number folds back into a dot, the dots roll out toward the pressed side, the next group rolls in, then its first page appears. Number + underline are centered on the same line as dots and bars. Selecting: the dot glides down to the underline row and spreads into the underline (260ms), then the number crackles in — flicker, 1px jitter, plasma arcs across the glyph (160ms). Deselecting is the exact reverse (energy drains top-down, underline gathers into a dot, dot rises) and runs first (faster, 130ms + 130ms); the new select starts when it ends; a group change runs it before the dots roll. Arrows slide out of the end bar and charge with energy sideways from it (prev grows left, next grows right); leaving, they break up into background pixels with a faint cyan crackle, then the row pulls in. Buttons 44px tall, `aria-current="page"`. Reduced motion: no animation. |
 | Menu | `.more-btn` / right click → `ul.menu.frame-single[role=menu]` | context / more menu. Bracket frame, rows 33px (like the dropdown list), icon slot, shortcut in `<kbd>` right-aligned. Hover / focus row: surface-2, cyan text, 2px cyan bar at the left. Danger = red (bar and glow red). Disabled = mute 50%, skipped by arrow keys. Separator = 1px line. Opens like the boot terminal (320ms). Closing: the more-menu breaks like the other popups (purple lightning round the frame, cracks, glass shards); the right-click menu just folds into a line (180ms). Arrow keys / Enter / Esc / outside click. |
 | Hamburger + drawer | `.burger` + `nav.drawer.frame-single` | three 2px pixel bars (44px target) fold into ✕ (240ms). Drawer slides in from `data-side` = left (default) or right over a dim layer (280ms); section labels in pixel font; current page = cyan text + 2px cyan bar + glow (`aria-current`). Item icons are 12×12 pixel SVGs drawn from 1px rects (play ▶, terminal `>_`, check ✓, gear, interrobang ‽ with a full-height stem), `image-rendering: pixelated`, one kind per drawer. Esc / dim click / picking an item closes, focus returns to the burger. Closing: purple lightning runs round the frame (660ms); from 420ms the drawer and its lightning judder sideways (no color fringes); then it shatters into glass while the dim fades (600ms). |
-| Scrollbar | `.sv-track` > `.sv-thumb` (script `scrollbar.js`, page scroll) | native bar hidden; real scrolling stays native (wheel, keys, touch), the thumb mirrors it and can be dragged. Rail: faint 1px cyan line with pixel ticks every 48px. Thumb: 14 × 44px slab, top-right + bottom-left cut 4px, 1px cyan edge, surface inside, a pink neon pixel interrobang ‽ (7 × 11) in the middle, still. **Afterimages** while scrolling: outline copies of the thumb left behind at a rate that follows the speed (every 110ms when slow, down to 50ms when fast; no fixed count); each turns yellow → neon cyan → lime as it ages (700ms) and dims along an ease-in curve; when scrolling stops (160ms) they fade one by one, oldest first (60ms apart, 260ms each). Reduced motion: no afterimages. | hover / drag = stronger glow |
+| Scrollbar | `.sv-track` > `.sv-thumb` (script `scrollbar.js`, page scroll) | native bar hidden; real scrolling stays native (wheel, keys, touch), the thumb mirrors it and can be dragged. Rail: faint 1px cyan line with pixel ticks every 48px. Thumb: 14 × 44px slab, top-right + bottom-left cut 4px, 1px cyan edge, surface inside, a pink neon pixel interrobang ‽ (7 × 11) in the middle, still. **Afterimages** while scrolling: outline copies of the thumb left behind at a rate that follows the speed (every 80ms when slow, down to 35ms when fast; no fixed count); each turns yellow → neon cyan → lime as it ages (700ms) and dims along an ease-in curve; when scrolling stops (160ms) they fade one by one, oldest first (60ms apart, 260ms each). Reduced motion: no afterimages. **Section snap** (`html.sv-snap`): `scroll-snap-type: y mandatory` on the blocks marked `data-snap` (`scroll-snap-align: start`; opt-in so nested cards don't snap), so wherever scrolling stops the page settles smoothly onto the nearest block top and never rests half-way across two; inside a block taller than the screen scrolling stays free. On by default; any `.switch[data-sv-snap]` (role=switch) toggles it, the choice is saved in `localStorage['sv-snap']`. Snap is lifted while the thumb is dragged. **Inner boxes** (dialogs, sheets): `scrollbar(box, host)` gives a scrolling box the same bar; the track sits in a non-scrolling `host` with the same edges, so the host's cut-corner outline never scrolls with the content (never let a `.card` itself scroll: its `::before` ring moves with the content). It returns a refresh function to call after the content changes. | hover / drag = stronger glow |
+| Gallery | `.gal` > `.gal-strip` of `<img>` (script `gallery.js`, auto on `.gal:not([data-manual])`, `window.gallery(el)` for later ones) | One photo per view in a horizontal snap strip; every photo sits in the same box (height min(420px, 55dvh), `object-fit: contain`, surface-2 behind, 1px line edge) so mixed sizes look even. Bar under it (2+ photos): **[전체 보기]** on the left, **◀ n / N ▶** on the right. Swipe, ◀ ▶ or ← → (strip focused) step one photo. 전체 보기 = equal-cell grid (200px high cells), button turns into 한 장씩, ◀ ▶ hide. Tap / Enter on a photo = **zoom**: one page-wide `dialog.gal-zoom` (top layer, above other dialogs), photo fitted (scaled up or down, `object-fit: contain`) into a 94vw × 84dvh box with cyan edge and glow, ◀ n / N ▶ + ← → inside, Esc / backdrop / 닫기 closes. Toggling the grid fires `galresize` (bubbles) so a host can refresh its scrollbar. Reduced motion: steps jump instead of glide. | hover / focus = cyan edge |
 | Table | `.tbl-frame` > `.card.tbl-box` > head + `.tbl` + foot | frame: cut-corner card (1px ring) inside a bracket frame, 6px apart; `.tbl-frame.frame-double` (default) / `.frame-single` / none. **Head**: title top-left with a pixel refresh button right beside it; search top-right = column picker (dropdown, `전체` default, then each column title; always present while search is on) + search box. **Header row**: Silver, cyan text over a 2px cyan line; a sort arrow is optional per column and always sits right of the label (muted ▲ unsorted, cyan ▲/▼ sorted, `aria-sort`). **Rows** 44px (`.dense` 33px), 1px dividers, numbers right-aligned monospace, status = tag; hover = surface-2 + 2px cyan bar left; selected = cyan + glow (`aria-selected`). **Column widths** are measured on the first full render and then locked (`table-layout: fixed`, ratios), so search, paging and typing never change them; long text ends in …. **Row move** (on by default): press and hold a row → the purple lightning (shared zap, hold mode) runs once from the top-left corner clockwise round its border, its trail staying lit (700ms); once the loop closes it keeps crackling round the whole row while it is held and drags up/down, release drops it; letting go earlier just rewinds the lightning. **Selection** lives in the pick column (a row press works it only through `data-rowpick`): first column, 44px tap target, switched by `data-pick` on `.tbl-box`: `check` (checkbox, several rows, default), `radio` (one row), `button` (a small toggle button `선택` ↔ `선택됨`, `aria-pressed`, several rows) or `off` (no column); a picked row gets `aria-selected`. With row move off and `data-rowpick` on, a click anywhere in the row works its pick control (select / unselect). Pressing any control inside a row (checkbox, radio, button, link) never starts the row-move lightning, even with row move on; a long press anywhere else in the row does — with the pick column on, pressing an unpicked row picks it at once, and if it is still pressed after 250ms the hold lightning starts (then all picked rows move); pressing a picked row waits for the same 250ms: let go before = unpick on release (no lightning); still held = no unpick, the lightning starts and all picked rows move (radio never unpicks). `data-rowpick` (default on) only decides where picking works: anywhere in the row (on) or only on the pick control (off; then a press on an unpicked row does nothing and a picked row can still be held to move); with `data-pick="off"` any row can be held. **Group move**: long-press a picked row while several rows are picked → every picked row on the page gets the lightning; adjacent picked rows share one ring (the lightning runs their outer edge, never the lines between them); once armed the rows glide (260ms) into one block round the pressed row (the others stack above/below it in their order), each run's ring glides in with its rows (runs that were apart keep their own rings, so the line between them stays lit), and they move together; the rest slide aside. Keyboard: Alt+↑/↓. A manual move drops the sort. **Foot**: pager left (5 pages per group, the rest via the ◀|/|▶ arrows), then page jump (number box + ↵) and rows-per-page dropdown on the right. **Loading**: all text (header + cells) appears left → right, DOS-style: glyphs appear one by one behind a thin blinking underscore cursor (22ms/char, rows 50ms apart); glyphs hold their place from the start, so right-aligned cells also fill left → right and nothing shifts; tags are wiped in left → right as a whole. **Search hits** get the medium emphasis: cyan + soft glow on the matched text (`mark.hit`), a glow on the whole tag for status cells (no extra element, so nothing shifts) on load, refresh, page and size change. **Switches** (data attributes on `.tbl-box`, `off` disables, all on by default): `data-search`, `data-move`, `data-pager`, `data-size`, `data-jump` (both need the pager), `data-rowpick`. Empty: `기록 없음.` / `검색 결과 없음.` | hover, selected, sorted, focus, empty, loading |
 | Sheet | `.sheet` | rises from the bottom, surface, full width up to 480px | open, closed |
 
@@ -651,6 +655,92 @@ Responsive is required: every screen must work from a 360px phone to a 1920×108
 - **Above FHD (2K, 4K)**: type stops at its FHD size (the clamp() values already cap there).
 - **Touch vs mouse**: touch targets at least 44px; hover effects only under `@media (hover: hover)`.
 
+## Page patterns
+
+Rules for whole pages built with this kit (learned from the portfolio build). Components stay as specified above; these say how to put a page together.
+
+| Pattern | Rule |
+|---|---|
+| One section = one screen | Every section is exactly one viewport tall (`height: 100dvh` minus page margins, `overflow: hidden`), marked `data-snap` with section snap on. No section ever peeks into the next screen, and the first screen shows no border of the second. Content that does not fit is **paged with the pager** (◀ ▶ under the section), never scrolled inside the section. Page breaks fall between whole units (a card, a timeline row), computed from the real screen size and recomputed on resize. |
+| Grid limits from the screen | When the user picks rows × columns (cards per page), offer only combinations that fit one screen; disable the rest and clamp the current choice down. On phones force one column and hide the column choice. |
+| HUD navigation | Navigation is a fixed HUD panel at the bottom-left (`.frame-double` 겹낫표, bottom-left + top-right), not a top bar: system label (`NAV // HUD`), one vertical list of section links (current = cyan + glow + ▸), settings (e.g. SNAP switch) under a hairline. Content always clears it (left padding = panel width + gap). Narrow screens (≤ 720px): it becomes a bottom bar and sections shrink by its height. While the window is being resized scrolling is locked and **the panels on screen shut down one after another in random order** (start times staggered 90–250ms, so they overlap; off-screen panels simply hide). Each: the kit purple lightning (`zapBorder`, no glass break; on the large main panels drawn **bold** (3px drawn on the canvas, slower loop ~520ms) with stronger glow, on top of the frame so it reads over the 겹낫표) wraps the panel's **own outline** (only panels that have a visible outline; never trace an invisible box); while it runs the panel and the bolt shake 1px left/right (the kit exit shake, `steps(9)`); the **plasma frame** grows round the outline (see Purple plasma; frame only, no fill or tint); **only after the lightning** the content fades (~0.14s), then the panel itself (border, corner ticks or 겹낫표; never an added frame) squeezes to a 2px center line (`scaleY`, ~0.4s) and the line fades. The outline must outlive the content, or it does not read as shutting down. The screen then stays **completely empty for at least 0.5s** after the last close, and longer while the size keeps changing. Once settled, the layout is recomputed and the panels open in reverse, faster than they closed (~0.3s), again one after another in random order (line appears, outline expands, content fades in), then scrolling is unlocked. |
+| Boot → panel | Optional first-visit boot log ends on `Complete.`, flickers twice, then one full-screen `.frame-double` panel opens from a center line (clip-path) with a system title, and fades into the page. Once per session; skipped with reduced motion. |
+| HUD section panels | Content sections may sit in a panel: 1px cyan hairline (≈18% mix), 14px corner ticks at top-left and bottom-right, a small system label top-right in Silver chip size (`SYS.PROFILE // ONLINE`). Same look on every panel of the page. |
+| Background depth | Never a flat fill: a soft vignette (transparent center → ~65% black edges) plus a faint 48px cyan grid (~3.5% alpha) with dots every 96px (~10%), fixed behind everything. It must stay below notice. |
+| Media cards | Photos rest desaturated and dim (grayscale, ~55% brightness); on hover / focus colour returns and the card edge turns cyan with a soft outer glow. |
+| Popups (dialog / sheet) | The outline never scrolls: the dialog stays still and an inner box scrolls (`scrollbar(box, host)`), with `overscroll-behavior: contain` and the page locked while open, so a scroll never leaks to the page behind. Keep the scrollbar inside the cut corners (inset top and bottom by the cut size). Photos inside use the Gallery. |
+| Motion budget | Ambient effects (scanline sweep, title flicker) play **once** on load, not on a loop. Motion belongs to entering a section and to selection. Remove decoration that carries no meaning (e.g. a random signal trace). |
+| Pixel text next to boxes | Pixel faces (Silver, Terrarum) draw their capitals **low in the line box**, so anything centred on the line box looks off by 1–3px. Fixed numbers (measured): text centred on a box (a step square, a 26px row) → put it in a box of that height, centre it, then lift the glyphs `position: relative; top: -.15em`. A marker beside pixel capitals (▸ arrow, bullet, small icon) → drop the marker `position: relative; top: .13em` so it sits on the caps' centre. Never use `text-box-trim` for this (not reliable on grid/flex items). |
+| Pixel digits in boxes | Centre a digit by its **ink**, not its advance width: offset = advance/2 − (inkRight − inkLeft)/2, measured with `measureText` once the fonts load, rounded to 0.5px. Then apply the visual correction measured on screen: Silver digits −0.5px, the same for every digit including 1. Recheck on a 3× capture whenever the face or size changes. |
+| Checking alignment | Alignment is checked on a **3× capture**, not by eye at 1×: render the element scaled (`transform: scale(3)` or device scale 3), compare the marker / box centre with the caps' centre (top of cap to baseline), adjust in `em` so it holds at every size. Any new pairing of pixel text with a box or marker is checked this way before it ships. |
+| Long frame arms | `.frame-double` / `.frame-single` arms are solid up to the scratched tip, and the tip is **at most 24px** (1/4 of the arm on small tags). On large panels a 1/4 tip read as a broken line. |
+| Long tags | `.tag` is one fixed-height line. In lists where items can be long (skills), let tags grow (`height: auto; min-height: 26px; line-height: 1.25`) so text wraps inside the box instead of spilling out. |
+| Title text | A title may be **plain**: text color, no glow, no glitch, set larger and bold (e.g. the person's name on a hero). This is allowed for one display title per page and overrides the "no fake bold on pixel fonts" rule for that title only. |
+| Text effects need a reason | Glow and glitch are not default text styles. Glow marks **state** (hover, current item, selected, live system text such as boot logs); glitch is for a live alert or one deliberate moment. Static titles, roles and headings stay plain colored text. |
+| Purple plasma (one effect, two uses) | The kit has **one** plasma model: a glowing energy line plus short jagged 1px arcs that spring out of it, swing to either side (front = white `#f4eaff`, behind = purple `rgba(170,90,255,.7)`), drift along a little and sink back in, re-jittered every frame. The **slider** uses it in cyan along its fill. **zapBorder** (the exit / shut-down lightning) uses it in purple: the glowing run travels round the element's outline and the arcs crackle off it. A **plasma frame** (panel shut-down) lays the divider's energy line itself round the outline: from the top-left corner, clockwise, the writhing 2px core with its purple halo and pulses grows until the loop is closed, arcs crackling off the lit part, then the panel closes with it (this, not a bolt sliding along the border, is the shut-down effect for main panels). A **divider** may use it in purple standing still: a vertical writhing 2px line with arcs swinging left / right, live while its screen is shown (e.g. a two-column timeline split, centred). Never use the zig-zag "random bolt" look; always this plasma. |
+| Typing text | Text revealed by typing holds its final height from the start, so wrapping mid-typing never pushes the content below. |
+| Duration rail (second timeline) | A period that runs beside a numbered timeline (education next to career) gets its **own rail with its own year marks**, never merged into the main trunk. The rail is dim; only the stretch the period covers lights, in one flat colour (no gradient on the bar). Year marks are short years (`’24`) on a tick off the rail. Three bar styles, all fine — pick the one that matches the main trunk: **Line** — 1px dim line, the stretch a 3px lit core with 3px end caps (a measuring bar). **LED meter** — 8px stack of 4px cells with 2px gaps, dim off the stretch, lit (with glow) on it. **Gauge** — a hollow 10px outlined track, the stretch a 4px glowing fill inset in it. No light beam between the bar and its text: the readout itself is the hologram (light text, glow, 1px red/cyan split, scans in bottom-up once). |
+| Holographic glass | Every HUD box (navigation, terminal bar, side panels, info boxes) gets `.glass`: see-through tinted glass (mint → lavender), `blur(10px) saturate(1.4)`, a white sheen across the top-left (10% → 0 by 40%), faint 3px scanlines, a bright 1px inner top rim, a lilac glow from below and a soft drop shadow. Background + box-shadow only, so it stacks with the frame classes. Main content panels stay solid. Falls back to `--surface` with reduced transparency. |
+| Reading size | Long-form panels set body text at **×1.4** of the kit tokens (body 20–21px, small 17–18px, fluid like the tokens). Popup sheets scale their whole body ×1.2 (`zoom`) so every child scales together. |
+| Korean line breaks | Korean body text uses `word-break: keep-all` (breaks between words, never inside one) and `text-wrap: pretty`; titles use `text-wrap: balance`. Widen a sheet (up to ~1120px) before letting lines break badly. |
+| No fallback glyphs as markers | Symbols the pixel fonts lack (▸ ✓ ✕ ▶ ㈜ …) are drawn by a fallback font and sit off the text's vertical center. List markers, check marks and the close ✕ are CSS mask icons sized in `em` and centred on the first line (`height: 1lh`); write `(주)` with plain parentheses. |
+| Section label | Each section panel carries a tiny top-right label `SYS.<AREA> // <STATE>` (e.g. `SYS.LOG // RECORD`), a magenta `// 0N` number and a pixel title. |
+| Terminal bar | Fixed glass bar under the main panel: green prompt `user@host:~$`, a blinking caret. A deliberate move (menu click) types `open ./<section>` then a `[####......] 90%` bar and `ok`. A forced move (wheel / swipe) types nothing: a red `ERROR: invalid input — forced exec` sits on the command line while the bar runs, and the old panel breaks with the purple plasma. On phones the prompt stays, one step smaller. |
+| Numbered track | A career / history track numbers its nodes oldest → newest and tints them yellow → lime → mint → purple. |
+| Wire orb | A wireframe icosphere (icosahedron, one subdivision) in a small HUD: cyan edges faded by depth, slow spin; one vertex per section, labels only on the front half. The current section's point glows lime. A move sends a signal along the great-circle arc between the two points (lifted slightly off the surface); a forced move makes it a purple crackling arc and the sphere shudders briefly. Hidden on phones. Not interactive. |
+| Step HUDs | A process is a row of equal step HUDs (`Step 0N. Name`, a one-line text, a small magenta tag). States: standby (content dimmed, box unchanged), in progress (yellow ring, breathing label), complete (lime). Content that is earned by a step is locked (lock icon + one line) and fades in when the step completes; the box height never changes. |
+| Status panel instead of toasts | Progress and completion messages go into a fixed-size side status panel (big state word, step checklist, one message line, a disabled-until-done action). Never pop a toast over the work area or insert a line that pushes layout. |
+| Signals on circuits | Data / control signals follow the drawn traces exactly (never cut across a chip). A command is one thick beam with a fading tail; PWM is a stream of lime dashes whose duty breathes; feedback is a finer mint stream running back. Every leg grows out at the same speed from where the previous one ended. A fault is the purple plasma arcing between the broken ends, with sparks. |
+| Print / PDF version | A strict document with no motion or gimmicks: A4 landscape, near-black `#0b0e12`, panels `#141920`, hairlines `#2a323c`, one blue accent `#5ea9e6`, a clean sans for text and a monospace for labels, a header rule (`NN · SECTION` / name) and a footer rule (role / `NN / total`) on every page; cover = name, role, chips and a static wire sphere. Built from the same data as the site. |
+
+## Page shell (site preset)
+
+The reference look for a whole site built with this kit. Code: `css/page-shell.css` (opt-in, load after `cyberpunk.css`), demo: `examples/page.html`. Asking for "a site in this kit" means this shell unless the brief says otherwise.
+
+**Screen layout (desktop, > 720px)**
+
+| Part | Position and size | Look |
+|---|---|---|
+| Orb HUD | fixed, left 16, top 16, 158 × 176, label `NODE // MAP` | `.glass` + `.frame-double`, 1px cyan @30% border, wire orb (`orb.js`) |
+| File HUD | fixed, left 16, top 204, width 158 | `.glass` + `.frame-double`; label, document chip, kit `.ld-line`, status line. hidden when height ≤ 820px; icon = 3.5" floppy (shutter, label with the file type) |
+| NAV HUD | fixed, left 16, bottom 16, width 158, natural height | `.glass` + `.frame-double` (`--edge: cyan`); label `NAV // HUD`, vertical links |
+| Main panel | left edge 190 (`--main-l`), right 20; height `100dvh − 32 − term − 12` | `.frame-double` in **yellow**, translucent surface (35%) + a 4% cyan wash on the top 40% |
+| Terminal bar | fixed, left 190, right 20, bottom 12, height 52 | `.glass`, 1px cyan @35% border, Silver 22px, green prompt, 2px cyan caret |
+
+All left HUDs share one width (158) and one left edge (16); main panel and terminal share one left and right edge. Never let two fixed HUDs overlap: hide the lower-priority one (file HUD) first.
+
+**Phone (≤ 720px)**: orb and file HUDs hidden; NAV becomes a wrapped bar at the top (left/right 14, links 40px tall, Silver 15px, no ▸); main pads down by the NAV's height; terminal at the bottom (left/right 14, bottom 6), prompt one step smaller. Main panel padding 36/16/14.
+
+**Type sizes used by the shell** (desktop ≥ 1024px raises the kit tokens one step): label 19, chip 15, subtitle 19, title 26, display 36. Panel body ×1.4 (20–21, small 17–18). Section number Silver magenta `clamp(24px, 3vw, 32px)`; section title Silver `clamp(36px, 5.5vw, 64px)`, `.04em`; hero name Silver bold `clamp(44px, 9vw, 120px)`, line-height 1 (the one plain bold title); hero kicker Silver 32 lime; hero role display magenta; HUD labels (`NAV // HUD`, `FILE // DOWNLOAD`) Silver **15px** cyan (14 on phones); system label top-right chip size, muted.
+
+**Colour roles in the shell**: main panel frame yellow; HUD frames and links cyan (mint); current link cyan + glow + ▸; section numbers and role magenta (lilac); prompt, status OK, progress trace lime/green; forced / error red. Photos rest grayscale at 55% brightness.
+
+**Glass layers** (three depths, never mixed up): HUD boxes = kit `.glass` (blur 10, saturate 1.4, sheen, scanlines, top rim, lilac under-glow). Main panel = **not** glass: translucent surface 35% + cyan wash. Cards inside the panel = light glass: surface 55%, `blur(6px) saturate(1.2)`, inset top rim cyan 22%, inset glow cyan 6%.
+
+**Background**: vignette + 48px cyan grid at 3.5% + dots every 96px at 10%, fixed (see Page patterns › Background depth).
+
+**Buttons in the hero**: min-height 44, min-width 180, padding 0 28; one `.btn-primary`, the rest `.btn-weak`.
+
+**Floppy download** (file HUD): the file is a 3.5" floppy (cut top-right corner, metal shutter with window, ruled white label with the type, write-protect notch). Its 1px outline carries the brand gradient yellow → lime → mint → violet at 55% opacity, rotating round the outline every 3s (conic-gradient on an animated `@property` angle); no outer glow. At rest the disk nudges up 3px every 1.6s ("push me in"). Above it sits a slim drive bar (66px, slot on its bottom edge, 4px activity LED). The disk sits in a bay clipped exactly at the slot edge. Click: INSERTING (disk slides up into the slot, .7s) → WRITING (LED blinks green, `.ld-line` fills) → SAVED // OK → the disk ejects → one-shot lock. Code: `page-shell.css` (`.dl-drive`, `.dl-bay`, `.dl-disk`, `.dl-doc`), demo: `examples/page.html`.
+
+**One-shot actions** (download, submit): after the first use the control is disabled until reload (`aria-disabled="true"`, `href` removed, `tabindex=-1`, 40% opacity, grayscale). Each control is disabled independently (the hero button and the file HUD are separate). A file HUD shows its progress with the kit `.ld-line`, driven like `upload.js`: raise `--p` in steps and refresh `lastMove` each step (a single jump to 100 reads as a stall and the trace spikes); at 100 show `SAVED // OK` and hide the trace within 0.5s. Inside a frame set `--edge: var(--green)` on the trace, or it inherits the dim frame colour and disappears.
+
+## Vertical centering
+
+Pixel fonts (Silver, Terrarum) do not sit in the middle of their line box: capitals ride **low**, Silver digits ride **high**. Centering the box is not centering the ink. Follow these rules everywhere; any new pairing is checked on a 3× capture before it ships (Page patterns › Checking alignment).
+
+1. **Rows are boxes with a fixed height, centred with flex/grid** (`display: flex; align-items: center; min-height: N`). Never centre with padding or line-height guesses. Use one height per row type: menu link 32 (40 on phones), step square / timeline node 26, button 44, terminal 52, sec-pager 56.
+2. **Text centred on a box** (a node number, a period beside a 26px square, the first line of a timeline item): give the text a box of the same height, centre it, then lift the glyphs `position: relative; top: -.15em`.
+3. **Marker beside pixel capitals** (▸, bullets, small icons): drop the marker `position: relative; top: calc(.13em − 1px)`.
+4. **List markers and icons are CSS masks**, not glyphs: a grid `.9em 1fr` with a `::before` of `height: 1lh` and the mask centred in it, so the marker is centred on the **first line** whatever the font size.
+5. **Silver digits beside Korean/Latin text** (dates, codes, GPA in a table or row): middle-align the cells (`vertical-align: middle` / `align-items: center`), then push the digit span down: 19px digits next to 17px text → `top: 3px` (measured at 1280×800). Re-measure if either size changes.
+6. **Digits inside a small box**: centre by ink, not advance (offset = advance/2 − ink width/2 via `measureText`, rounded to .5px), then Silver −0.5px.
+7. **Badges inline with text** (`.ct-deg`, status pills): `display: inline-block; vertical-align: 1px`; inside a flex row use `align-items: center` and drop the vertical-align.
+8. **Mixed rows (title left, meta right)**: `display: flex; justify-content: space-between; align-items: center`. Use `baseline` only when both sides are the same face and size.
+9. **Columns side by side share top and bottom edges**: put them in one grid row (`grid-template-rows: auto 1fr`, items `display: flex; flex-direction: column`) and let the last block grow; spread a list over the height with `justify-content: space-between` instead of fixed gaps.
+10. **Panels fill the screen exactly**: section height = `100dvh − page margins − terminal`, `overflow: hidden`, content in a flex column, the pager pushed down with `margin-top: auto`. The hero centres its content vertically (`justify-content: center`).
+11. **Never** use `text-box-trim`, negative margins on text, or `line-height: 1` on body text to fake centering. Fix it with the em offsets above, so it holds at every size.
+
 ## Spacing
 
 4px grid. Named steps: xs 4 · sm 8 · md 12 · lg 16 · xl 20 · xxl 28.
@@ -681,7 +771,7 @@ Touch targets are at least 48px high.
 | One neon color per element; status colors mean status | Mix several neon colors on one control, or use red/green as decoration |
 | Cut the top-right and bottom-left corners (14px; 12px in button pairs) | Round corners, or cut other corners |
 | Combine effects: frame + tag + worn button + glow | Stack every effect on one element; one or two per element is enough |
-| Use Silver for titles, Terrarum for body, DosStory as fallback | Add a third font or fake bold on pixel fonts |
+| Use Silver for titles, Terrarum for body, DosStory as fallback | Add a third font, or fake bold on pixel fonts (exception: one plain display title, see Page patterns) |
 | Emphasize with light: color → glow → invert | Use bold, gradient text or italics for emphasis |
 | Keep motion slow and rare: breathing primary button, loading signal | Blink, flash or shake anything; animate page transitions by default |
 | Pair every status color with a word or icon | Rely on color alone |
@@ -707,6 +797,8 @@ Check the result against Do's and Don'ts before handing it over.
 - **Version**: 1.0, 2026-12-06. Author: hongisaac.
 - **Code**: `css/` (tokens + one file per component, `css/cyberpunk.css` imports all), `js/` (`core/motion.js` + one file per component), gallery `../examples/index.html`. How to use: `README.md`.
 - **Change log**
+  - 1.2 — Page patterns (one section = one screen with paging, screen-fitted grid limits, HUD navigation with stepped power-off/on, boot → panel, HUD section panels, background depth, media cards, popups, motion budget, pixel-text centering, long tags, typing height); `.steps-ind.vertical`.
+  - 1.1 — scrollbar: section snap (`html.sv-snap`, `[data-snap]` blocks, mandatory, `[data-sv-snap]` switch, saved), inner boxes (`scrollbar(box, host)`), drag ignores page smooth scroll, denser afterimages (80 → 35ms); new Gallery (`.gal`: one photo per view, ◀ ▶ / keys, 전체 보기 grid, zoom dialog).
   - 1.0 — first release: table (pick column `data-pick`, row press picking `data-rowpick`, group move with merged lightning, settle and rewind), copy feedback, upload list terminal close, afterimage scrollbar, graffiti drips, code split into component files.
   - 0.2 — motion section (durations, easing, exit rules per component, per-animation off switches), table component, frontmatter components updated to the outline buttons and newer components.
   - 0.1 — colors (90% brightness, 100% saturation, 50–900 scales), fonts, cut-corner shape, stripes, scratches, tags, frames, emphasis, glow levels, states, loading signal, layout and responsive rules, accessibility, writing.

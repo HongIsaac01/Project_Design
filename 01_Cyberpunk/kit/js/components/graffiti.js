@@ -33,7 +33,7 @@ function sprayMark(label) {
     cancelAnimationFrame(raf); g.clearRect(0, 0, 16, 32)
     if (radio && input.name) document.querySelectorAll(`input[name="${input.name}"]`).forEach(o => o !== input && o.closest('.check').clear?.())  // radios: the old pick never fires change
     if (!input.checked) return
-    const rl = label.classList.contains('spray-rl'), col = getComputedStyle(label).getPropertyValue('--edge') || '#1fd8e6'
+    const rl = label.classList.contains('spray-rl'), col = getComputedStyle(label).getPropertyValue('--edge') || '#5ee6c0'
     const dots = shape().map(([x, y]) => {
       const d = Math.hypot(rl ? 15 - x : x, y) / 21                // distance from the spray corner, 0–1
       return { x, y, t: Math.pow(Math.random(), 1.6) * 260 + d * 120 }  // spread over ~380ms so the runs (CSS, 40ms in) drip while it sprays

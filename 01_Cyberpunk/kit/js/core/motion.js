@@ -30,15 +30,19 @@ const cancelExit = el => { const x = exits.get(el); if (!x) return; x.dead = tru
 const track = (el, n) => { const x = exits.get(el); if (x) x.nodes.add(n) }
 /** @brief False once the exit of el was cancelled. */
 const alive = el => !exits.get(el)?.dead
-/** @brief Purple pixel lightning round el. RUN = one loop (ms); plan = crack layout; hold = false (one run) or ctl {back, onLoop, onGone} for press-and-hold (rewinds when back). */
-const zapBorder = (el, RUN = 320, plan, hold = false) => new Promise(done => {   // hold: false | { back, onLoop(), onGone() } — progress can run back to the corner
+/** @brief Purple pixel lightning round el. RUN = one loop (ms); plan = crack layout; hold = false (one run) or ctl {back, onLoop, onGone} for press-and-hold (rewinds when back);
+ *         bold = true draws every pixel 3px wide with a stronger glow, for large panels where the 1px bolt gets lost on the frame. */
+const zapBorder = (el, RUN = 320, plan, hold = false, bold = false) => new Promise(done => {   // hold: false | { back, onLoop(), onGone() } — progress can run back to the corner
   if (STILL) return done()
   const r = el.getBoundingClientRect(); let W = Math.round(r.width), H = Math.round(r.height), per = 2 * (W + H)
   if (!W || !H) return done()
-  const c = document.createElement('canvas'); c.width = W + 8; c.height = H + 8; const host = el.offsetParent || document.body   // scrolls with the element
-  c.style.cssText = `position:absolute;left:${el.offsetLeft - 4}px;top:${el.offsetTop - 4}px;z-index:1000;pointer-events:none;image-rendering:pixelated;filter:drop-shadow(0 0 3px rgb(170,90,255))`
+  const c = document.createElement('canvas'); c.width = W + 8; c.height = H + 8; const fixed = getComputedStyle(el).position === 'fixed', host = fixed ? document.body : el.offsetParent || document.body   // scrolls with the element (fixed: stays with it)
+  c.style.cssText = `position:${fixed ? 'fixed' : 'absolute'};left:${(fixed ? r.left : el.offsetLeft) - 4}px;top:${(fixed ? r.top : el.offsetTop) - 4}px;z-index:1000;pointer-events:none;image-rendering:pixelated;filter:drop-shadow(0 0 ${bold ? 5 : 3}px rgb(170,90,255))`
   host.append(c); track(el, c)
-  const g = c.getContext('2d'), at = s => { s = ((s % per) + per) % per
+  const g = c.getContext('2d')
+  // bold: thickness drawn on the canvas (each pixel 3×3), not with stacked drop-shadows: a filter stack on a panel-sized canvas re-blurs every frame and stutters
+  if (bold) { const fr = g.fillRect.bind(g); g.fillRect = (x, y, w, h) => fr(x - 1, y - 1, w + 2, h + 2) }
+  const at = s => { s = ((s % per) + per) % per
     const X = v => Math.min(W - 2, Math.max(1, v)), Y = v => Math.min(H - 2, Math.max(1, v))   // clamp to the 1px-inset rectangle: clean square corners
     return s < W ? [X(s), 1, 0, -1] : s < W + H ? [W - 2, Y(s - W), 1, 0] : s < 2 * W + H ? [X(W - (s - W - H)), H - 2, 0, 1] : [1, Y(H - (s - 2 * W - H)), -1, 0] }
   let len = Math.min(90, per / 4); const t0 = performance.now(), arcs = []

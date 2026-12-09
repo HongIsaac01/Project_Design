@@ -13,7 +13,7 @@
   .row-demo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .btn-stack-demo { display: grid; gap: 10px; }
   .stage { outline: 1px dashed var(--line); }
-  /* Brightness / saturation controls (preview only). 100 = original v1 neon colors. */
+  /* Brightness / saturation controls (preview only). 100 = kit token colors. */
   .satbar { position: sticky; top: 0; z-index: 10; background: linear-gradient(var(--surface), var(--surface)) 2.5px 2.5px / calc(100% - 5px) calc(100% - 5px) no-repeat; /* backing stays inside the frame */ padding: 10px 20px 14px; }
   .satbar, .satbar *, .satbar::before, .satbar::after { filter: none !important; text-shadow: none !important; box-shadow: none !important; } /* control bar: no neon glow */
   .ctl-sum { font-size: 13px; color: var(--text-mute); cursor: pointer; padding: 2px 0; }
@@ -36,3 +36,26 @@
 /** @brief Tooltip placement demo: room around each target so all four directions fit. */
 .tip-demo { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; padding: 110px 4px; }
 .tip-demo .tip-wrap { margin: 0 auto; }
+
+/* duration rail demos (DESIGN.md › Page patterns › Duration rail) */
+.rail-demos { display: flex; gap: 48px; flex-wrap: wrap; }
+.rail-demo { --hl: #9fffd0; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.rd-rail { position: relative; height: 200px; width: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.rd-lit { position: relative; height: 110px; }
+.rd-lit::before, .rd-lit::after { position: absolute; right: 100%; margin-right: 6px; padding-right: 10px; font-family: var(--pixel); font-size: var(--fs-chip); line-height: 1;
+  color: var(--hl); white-space: nowrap; background: linear-gradient(var(--hl), var(--hl)) right 0 bottom 0 / 8px 1px no-repeat; }
+.rd-lit::before { content: attr(data-b); top: -4px; } .rd-lit::after { content: attr(data-a); bottom: 0; }
+.rd-1 { background: linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat; }
+.rd-1 .rd-lit { width: 7px; border-block: 3px solid var(--hl); background: linear-gradient(var(--hl), var(--hl)) center / 3px 100% no-repeat; filter: drop-shadow(0 0 4px var(--hl)); }
+.rd-2 { width: 8px; background: repeating-linear-gradient(color-mix(in srgb, var(--hl) 12%, transparent) 0 4px, transparent 4px 6px); }
+.rd-2 .rd-lit { width: 8px; background: repeating-linear-gradient(var(--hl) 0 4px, transparent 4px 6px); filter: drop-shadow(0 0 4px var(--hl)); }
+.rd-3 { border: 1px solid color-mix(in srgb, var(--hl) 30%, transparent); box-sizing: border-box; }
+.rd-3 .rd-lit { width: 4px; background: var(--hl); box-shadow: 0 0 6px var(--hl); }
+
+/* holographic glass demo: something bright behind the glass so the blur and tint show */
+.glass-stage { position: relative; display: flex; gap: 20px; align-items: flex-start; padding: 28px; overflow: hidden;
+  background: radial-gradient(circle at 20% 40%, var(--magenta) 0 40px, transparent 41px), radial-gradient(circle at 60% 70%, var(--yellow) 0 30px, transparent 31px),
+    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 24px), var(--bg); }
+.glass-demo { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; min-width: 150px; }
+.glass-demo a { color: var(--text); text-decoration: none; font-family: var(--pixel); }
+.glass-term { flex-direction: row; min-width: 260px; font-family: var(--pixel); border: 1px solid color-mix(in srgb, var(--cyan) 35%, transparent); }

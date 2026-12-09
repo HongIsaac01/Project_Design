@@ -16,12 +16,12 @@
   --ls-display: .02em; --ls-title: .02em; --ls-subtitle: .04em; --ls-label: .06em; --ls-chip: .06em; --ls-body: 0; --ls-small: 0;
   --fs-small: clamp(12px, calc(12px + 1 * (100cqw - 360px) / 1560), 13px); --lh-small: 1.46;
   /* Color scales (500 = base) */
-  --cyan-700: #62e4ed; --cyan-300: #15818b; --green-700: #70edaf; --yellow-700: #e7ed72; --red-700: #ed7286; --red-300: #882336; --neutral-400: #34425f;
-  --bg: #07090f; --surface: #0f1420; --surface-2: #161d2e; --line: #243049;
-  --text: #cdd6e6; --text-mute: #8a9bb8;
-  --cyan: #1fd8e6; --green: #33e68c; --yellow: #dde636; --magenta: #e627c1; --red: #e63553;
+  --cyan-700: #b8ffe8; --cyan-300: #1f8a72; --green-700: #e0ffa0; --yellow-700: #fff08c; --red-700: #ed7286; --red-300: #882336; --neutral-400: #2c4f4a;
+  --bg: #051412; --surface: #0a201d; --surface-2: #112d29; --line: #1f4741;
+  --text: #e6f2ee; --text-mute: #8db2aa;
+  --cyan: #5ee6c0; --green: #c4ff4a; --yellow: #ffe02e; --magenta: #e9a2f2; --red: #e63553; --violet: #a99af0;
   --pixel: 'Silver', 'DosStory', sans-serif; /* titles, labels */
-  --glow-cyan: 0 0 12px rgba(27, 192, 204, .45);
+  --glow-cyan: 0 0 12px rgba(94, 230, 192, .45);
   font-family: 'TerrarumSansBitmap', 'DosStory', sans-serif; /* body */
   -webkit-font-smoothing: none;
   font-size: var(--fs-body); line-height: var(--lh-body);
@@ -34,7 +34,8 @@ body {
   word-break: keep-all; overflow-wrap: anywhere; /* Korean wraps by word; only an over-long token may break */
   background:
     repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px),
-    radial-gradient(120% 60% at 50% 0%, #0b3b3b 0%, transparent 60%),
+    radial-gradient(120% 70% at 50% 0%, #0f4a3e 0%, transparent 60%),
+    radial-gradient(80% 50% at 90% 100%, #2a2350aa 0%, transparent 60%),
     var(--bg);
   background-attachment: fixed;
 }

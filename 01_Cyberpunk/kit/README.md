@@ -1,4 +1,4 @@
-# CyberPunk: Developer — UI kit v1
+# CyberPunk: Developer — UI kit v2
 
 Author: hongisaac
 
@@ -10,6 +10,7 @@ kit/
 ├─ README.md              this file
 ├─ css/
 │  ├─ cyberpunk.css       one link that imports everything, in cascade order
+│  ├─ page-shell.css      opt-in whole-site preset (HUD column, one-screen panels, terminal), load after cyberpunk.css
 │  ├─ base/               fonts, tokens, type, states, a11y, motion
 │  └─ components/         one file per component (button.css, table.css, ...)
 ├─ js/
@@ -20,6 +21,8 @@ kit/
 ../examples/              gallery (sibling of kit/, not part of the kit)
    ├─ index.html          gallery of every component, in component order
    ├─ boot.html           page-loading terminal (used by the gallery)
+   ├─ page.html           whole-site shell: orb / file / nav HUDs, main panel, terminal (DESIGN.md › Page shell)
+   ├─ patterns.html       wire orb, step HUDs, terminal bar
    └─ gallery.css / .js   gallery page only, not part of the kit
 ```
 
@@ -76,6 +79,7 @@ The AI only keeps the look and behaviour if it reads the rules and reuses the co
 > Build UI with the CyberPunk: Developer kit v1.
 > - Rules: `UIUX/output/DESIGN.md`. Read it fully before writing code, and follow its tokens, motion, exit rules and writing rules.
 > - Code: reuse `UIUX/output/css` and `UIUX/output/js` as they are. Load `css/cyberpunk.css`, or the needed files in its order. Load `js/core/motion.js` first, then the component scripts.
+> - Page: start from `01_Cyberpunk/examples/page.html` + `kit/css/page-shell.css` (DESIGN.md › Page shell, › Vertical centering).
 > - Markup: copy each component's markup from `01_Cyberpunk/examples/index.html`. Do not invent new classes, colors, radii, shadows or animations.
 > - Keep every effect (lightning, glass break, terminal open, typing, graffiti, pager energy), the 44px targets and the reduced-motion behaviour.
 > - If something is not in DESIGN.md, ask me before you design it.
@@ -124,3 +128,8 @@ Name the components and their options by class or attribute. Name the states as 
 | [도스이야기 (DosStory)](https://noonnu.cc/font_page/1140) by leedheo | fallback | MIT | No, loaded from CDN |
 
 If you use the kit in an app, show the credits somewhere visible, such as an about screen or a footer. The gallery footer shows an example. Silver's license asks for a separate license from Poppy Works when a project earns over USD 100,000. Details are in `fonts/README.md`.
+
+## Changelog
+
+- **v2**: whole-site preset `css/page-shell.css` + `examples/page.html` (HUD column with wire orb, floppy download, NAV, one-screen panels, terminal bar), page patterns and vertical-centering rules in DESIGN.md, glass / cursor / gallery components, wire orb and loading-signal fixes.
+- **v1**: first release: tokens, components, gallery.

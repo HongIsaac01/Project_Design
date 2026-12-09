@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberPunk: Developer — page patterns</title>
+<link rel="stylesheet" href="../kit/css/cyberpunk.css">
+<style>
+  body { padding: 28px; display: grid; gap: 28px; max-width: 1200px; margin: 0 auto; }
+  h2 { font-family: var(--pixel); font-weight: normal; color: var(--magenta); letter-spacing: var(--ls-label); }
+  .row { display: grid; grid-template-columns: 200px 1fr; gap: 20px; align-items: start; }
+  .orb-box { height: 176px; padding: 10px; }
+  .orb { display: block; width: 100%; height: 100%; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .step { padding: 10px 12px; display: grid; gap: 6px; }
+  .step > * { opacity: .5; } .step.now { box-shadow: 0 0 0 1px var(--yellow); } .step.now > *, .step.ok > * { opacity: 1; }
+  .step .h { font-family: var(--pixel); display: flex; gap: 8px; } .step .h i { font-style: normal; color: var(--magenta); } .step .h em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--text-mute); }
+  .step.now .h em { color: var(--yellow); } .step.ok .h em, .step.ok b { color: var(--green); } .step b { font-weight: normal; }
+  .step p { margin: 0; font-size: var(--fs-small); color: var(--text-mute); } .step p span { font-family: var(--pixel); color: var(--magenta); font-size: 11px; }
+  .term { display: flex; gap: 10px; align-items: center; height: 44px; padding: 0 14px; }
+  .term .ps { color: var(--green); } .term .err { color: var(--red); text-shadow: 0 0 8px color-mix(in srgb, var(--red) 60%, transparent); }
+</style>
+</head>
+<body>
+<h2>// PAGE PATTERNS</h2>
+<p class="muted">DESIGN.md › Page patterns: wire orb, step HUDs, terminal bar. Buttons move the orb (normal / forced).</p>
+<div class="row">
+  <div class="orb-box glass frame-double" id="orbHost"></div>
+  <div style="display:grid;gap:10px">
+    <div><button class="btn-primary" id="next">NEXT (click)</button> <button class="btn-weak" id="force">NEXT (forced scroll)</button></div>
+    <div class="term glass" id="term"><span class="ps">eungi@portfolio:~$</span><span id="cmd"></span></div>
+  </div>
+</div>
+<div class="steps">
+  <div class="step glass ok"><div class="h"><i>Step 01.</i><b>Observe</b><em>COMPLETE</em></div><p>문제가 발생한 현상을 관찰합니다. <span>Input</span></p></div>
+  <div class="step glass now"><div class="h"><i>Step 02.</i><b>Analyze</b><em>IN PROGRESS</em></div><p>시스템의 동작과 데이터 흐름을 분석합니다. <span>Process</span></p></div>
+  <div class="step glass"><div class="h"><i>Step 03.</i><b>Identify</b><em>STANDBY</em></div><p>문제의 핵심 원인을 찾아냅니다. <span>Decision</span></p></div>
+  <div class="step glass"><div class="h"><i>Step 04.</i><b>Verify</b><em>STANDBY</em></div><p>수정한 결과를 검증합니다. <span>Completed</span></p></div>
+</div>
+<script src="../kit/js/components/orb.js"></script>
+<script>
+  const ids = [['top', 'TOP'], ['about', 'ABOUT'], ['skills', 'SKILLS'], ['build', 'HOW I BUILD'], ['projects', 'PROJECTS'], ['career', 'CAREER'], ['contact', 'CONTACT']]
+  orb.mount(document.getElementById('orbHost'), ids); let k = 0; orb.select('top')
+  const go = forced => { k = (k + 1) % ids.length; orb.select(ids[k][0], forced)
+    document.getElementById('cmd').innerHTML = forced ? '<span class="err">ERROR: invalid input — forced exec</span>' : 'open ./' + ids[k][1].toLowerCase().replace(/ /g, '-') }
+  document.getElementById('next').onclick = () => go(false); document.getElementById('force').onclick = () => go(true)
+</script>
+</body>
+</html>

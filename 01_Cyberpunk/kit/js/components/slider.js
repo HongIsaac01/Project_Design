@@ -9,7 +9,9 @@
  * @brief  Slider: plasma — short jagged 1px pixel arcs spring out of the fill, swing around it in 3D while sliding
  *         toward the thumb, then sink back in. Always crackling; hover / drag spawns more, longer, taller arcs.
  */
-document.querySelectorAll('.slider').forEach(box => {
+/** @brief Mount one .slider (exported as window.slider for sliders added after load). */
+const slider = box => {
+  if (box.querySelector('canvas')) return
   const inp = box.querySelector('input'), cv = document.createElement('canvas'), g = cv.getContext('2d'); box.append(cv)
   let hot = false
   /** @brief Mirror the value into --v. */
@@ -84,5 +86,8 @@ document.querySelectorAll('.slider').forEach(box => {
   box.addEventListener('pointerenter', () => hot = true)
   box.addEventListener('pointerleave', () => { if (!inp.matches(':active')) hot = false })
   inp.addEventListener('pointerup', () => { if (!box.matches(':hover')) hot = false })
+  if (still) inp.addEventListener('input', () => requestAnimationFrame(tick))   // no loop: redraw on change
   requestAnimationFrame(tick)
-})
+}
+window.slider = slider
+document.querySelectorAll('.slider').forEach(slider)

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberPunk: Developer — page shell</title>
+<link rel="stylesheet" href="../kit/css/cyberpunk.css">
+<link rel="stylesheet" href="../kit/css/page-shell.css">
+</head>
+<body>
+<!-- DESIGN.md › Page shell: left HUD column (orb · file · nav), one main panel per screen, terminal bar under it -->
+<div class="orb-hud glass frame-double" id="orbHost" aria-hidden="true"></div>
+
+<div class="dl-hud glass frame-double"><span class="hud-who">FILE // DOWNLOAD</span>
+  <a class="dl-file" href="#" aria-label="PDF 다운로드">
+    <span class="dl-drive"><i class="dl-slot"></i><i class="dl-led"></i></span>
+    <span class="dl-bay"><span class="dl-disk"><span class="dl-doc"><b>PDF</b></span></span></span>
+    <span class="dl-meta"><b>PORTFOLIO</b><small>A4 · 23P</small></span>
+  </a>
+  <div class="ld-line" style="--p:0" hidden aria-hidden="true"><svg><polyline/></svg></div>
+  <span class="dl-st">READY</span>
+</div>
+
+<nav class="hud-menu glass frame-double" aria-label="메뉴"><span class="hud-who">NAV // HUD</span>
+  <a href="#top" class="on">TOP</a><a href="#about">ABOUT</a><a href="#projects">PROJECTS</a>
+</nav>
+
+<main>
+  <section class="hero frame-double cur" id="top"><span class="sys-label">SYS.ID // ONLINE</span>
+    <p class="hero-sys">&gt; ENGINEERING PORTFOLIO</p>
+    <h1 class="hero-name">YOUR NAME</h1>
+    <p class="hero-role">PRODUCT SYSTEMS</p>
+    <div class="hero-chips chips"><span class="tag">ARCHITECTURE</span><span class="tag">EMBEDDED</span></div>
+    <div class="hero-cta"><a class="btn-primary" href="#projects">프로젝트 보기</a><a class="btn-weak dl-top" href="#">PDF 다운로드</a></div>
+  </section>
+  <section class="sec frame-double" id="about"><span class="sys-label">SYS.PROFILE // ONLINE</span>
+    <span class="sec-no">// 01</span><h2 class="sec-title">ABOUT</h2>
+    <div class="grid3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px"><div class="card"><h3 class="t5">CARD</h3><p>Glass card inside a panel.</p></div><div class="card"><h3 class="t5">CARD</h3><p>Body ×1.4.</p></div><div class="card"><h3 class="t5">CARD</h3><p>Pager sits at the bottom.</p></div></div>
+    <div class="sec-pager"></div>
+  </section>
+  <section class="sec frame-double" id="projects"><span class="sys-label">SYS.WORK // INDEX</span>
+    <span class="sec-no">// 02</span><h2 class="sec-title">PROJECTS</h2><p class="muted">rows × cols picker: impossible combos disabled (DESIGN.md › Grid limits).</p>
+  </section>
+</main>
+
+<div class="term-bar glass"><span class="term-ps">user@portfolio:~$</span><span class="term-cmd"></span><span class="term-cur"></span></div>
+
+<script src="../kit/js/components/loading-signal.js"></script>
+<script src="../kit/js/components/orb.js"></script>
+<script>
+  const ids = [...document.querySelectorAll('main > section')].map(s => [s.id, s.id.toUpperCase()])
+  orb.mount(document.getElementById('orbHost'), ids); orb.select('top')
+  const cmd = document.querySelector('.term-cmd')
+  document.querySelectorAll('.hud-menu a').forEach(a => a.onclick = e => { e.preventDefault()
+    const id = a.hash.slice(1); orb.select(id); cmd.textContent = 'open ./' + id
+    document.querySelectorAll('main > section').forEach(s => s.classList.toggle('cur', s.id === id))
+    document.querySelectorAll('.hud-menu a').forEach(x => x.classList.toggle('on', x === a)) })
+  // one download per page load; each button disables itself independently
+  const off = a => { a.setAttribute('aria-disabled', 'true'); a.removeAttribute('href'); a.tabIndex = -1 }
+  document.querySelector('.dl-top').onclick = e => { e.preventDefault(); off(e.currentTarget) }
+  // floppy download: insert (disk slides up into the slot) → write (LED blinks, .ld-line fills like upload.js) → eject → one-shot lock
+  document.querySelector('.dl-file').onclick = e => { e.preventDefault(); const a = e.currentTarget, h = a.closest('.dl-hud'), ln = h.querySelector('.ld-line'), st = h.querySelector('.dl-st'); let p = 0
+    if (h.classList.contains('go')) return
+    h.classList.add('go', 'ins'); ln.hidden = false; st.textContent = 'INSERTING'
+    const tick = () => { p = Math.min(100, p + 6 + Math.random() * 10); lastMove = performance.now(); ln.style.setProperty('--p', p)   // keep lastMove fresh: moving = flat hiss, stalled = spikes
+      if (p < 100) return setTimeout(tick, 110)
+      h.classList.remove('rw'); st.textContent = 'SAVED // OK'; setTimeout(() => ln.hidden = true, 500)
+      setTimeout(() => { h.classList.remove('ins'); setTimeout(() => off(a), 700) }, 400) }
+    setTimeout(() => { h.classList.add('rw'); st.textContent = 'WRITING'; tick() }, 750) }
+</script>
+</body>
+</html>
